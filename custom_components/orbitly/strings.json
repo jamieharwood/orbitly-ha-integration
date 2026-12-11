@@ -1,0 +1,110 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connection",
+        "description": "Orbitly is free and ad-free, and no account is needed. Moon, aurora, satellite, and sky figures are almost live from {website}.",
+        "data": {
+          "base_url": "Base URL",
+          "scan_interval": "Scan interval (minutes)"
+        },
+        "data_description": {
+          "base_url": "Leave the default for Orbitly at getorbitly.app, or enter a self-hosted base URL.",
+          "scan_interval": "How often to poll Orbitly. The default is 15 minutes."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Orbitly could not be reached. Check the base URL and try again.",
+      "invalid_url": "Enter a base URL that starts with http:// or https://.",
+      "invalid_response": "The server responded, but it does not look like Orbitly.",
+      "invalid_scan_interval": "Scan interval must be between 1 and 1440 minutes.",
+      "already_configured": "This Orbitly instance is already configured.",
+      "unknown": "Unexpected error while connecting to Orbitly."
+    },
+    "abort": {
+      "already_configured": "This Orbitly instance is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "Orbitly is free and ad-free, and no account is needed. Figures stay almost live from {website}.",
+        "data": {
+          "base_url": "Base URL",
+          "scan_interval": "Scan interval (minutes)"
+        },
+        "data_description": {
+          "base_url": "Leave the default for Orbitly at getorbitly.app, or enter a self-hosted base URL.",
+          "scan_interval": "How often to poll Orbitly. The default is 15 minutes."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Orbitly could not be reached. Check the base URL and try again.",
+      "invalid_url": "Enter a base URL that starts with http:// or https://.",
+      "invalid_response": "The server responded, but it does not look like Orbitly.",
+      "invalid_scan_interval": "Scan interval must be between 1 and 1440 minutes.",
+      "already_configured": "This Orbitly instance is already configured.",
+      "unknown": "Unexpected error while connecting to Orbitly."
+    },
+    "abort": {
+      "already_configured": "This Orbitly instance is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "moon_phase": { "name": "Moon Phase" },
+      "moon_illumination": { "name": "Moon Illumination" },
+      "moon_age": { "name": "Moon Age" },
+      "next_full_moon": { "name": "Next Full Moon" },
+      "next_new_moon": { "name": "Next New Moon" },
+      "aurora_kp_index": { "name": "Aurora Kp Index" },
+      "people_in_space": { "name": "People in Space" },
+      "iss_altitude": { "name": "ISS Altitude" },
+      "tiangong_altitude": { "name": "Tiangong Altitude" },
+      "hubble_altitude": { "name": "Hubble Altitude" },
+      "starlink_satellites": { "name": "Starlink Satellites" },
+      "total_satellites": { "name": "Total Satellites" },
+      "next_sky_event": { "name": "Next Sky Event" },
+      "next_meteor_shower": { "name": "Next Meteor Shower" },
+      "next_eclipse": { "name": "Next Eclipse" }
+    },
+    "binary_sensor": {
+      "full_moon_tonight": { "name": "Full Moon Tonight" },
+      "new_moon_tonight": { "name": "New Moon Tonight" },
+      "geomagnetic_storm": { "name": "Geomagnetic Storm Active" },
+      "sky_event_tonight": { "name": "Sky Event Tonight" }
+    },
+    "event": {
+      "full_moon": {
+        "name": "Full Moon",
+        "state_attributes": {
+          "event_type": {
+            "name": "Event type",
+            "state": { "full_moon": "Full Moon" }
+          }
+        }
+      },
+      "geomagnetic_storm": {
+        "name": "Geomagnetic Storm",
+        "state_attributes": {
+          "event_type": {
+            "name": "Event type",
+            "state": { "geomagnetic_storm": "Geomagnetic Storm" }
+          }
+        }
+      },
+      "sky_event": {
+        "name": "Sky Event",
+        "state_attributes": {
+          "event_type": {
+            "name": "Event type",
+            "state": { "sky_event": "Sky Event" }
+          }
+        }
+      }
+    }
+  }
+}

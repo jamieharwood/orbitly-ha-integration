@@ -1,0 +1,2 @@
+# Installs Home Assistant, pytest, and the custom-integration test harness.
+pytest-homeassistant-custom-component==0.13.375
