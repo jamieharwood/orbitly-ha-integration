@@ -1,0 +1,131 @@
+blueprint:
+  name: "Orbitly: Meteor Shower Peak Reminder & Dark-Sky Mode"
+  description: >-
+    Get an advance heads-up before a meteor shower peaks plus a peak-night
+    viewing alert with ZHR, moon illumination, and days remaining, and
+    optionally activate a dark-sky stargazing scene. Works with the free,
+    ad-free Orbitly Home Assistant integration (no account required, almost live
+    space and sky figures from https://getorbitly.app). Select
+    sensor.orbitly_next_meteor_shower. Countdown and peak night use its
+    days_from_today attribute. ZHR, moon lit percent, and date are attributes
+    on the same sensor.
+  domain: automation
+  source_url: https://github.com/jamieharwood/orbitly-ha-integration/blob/main/blueprints/automation/orbitly/orbitly_meteor_shower_reminder.yaml  # pragma: allowlist secret
+  input:
+    next_shower_sensor:
+      name: Orbitly next meteor shower sensor
+      description: >-
+        Sensor whose state is the next meteor shower name. Use
+        sensor.orbitly_next_meteor_shower. Required attributes are zhr,
+        moon_lit_percent, date, and days_from_today.
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+    advance_notice_days:
+      name: Advance reminder (days before peak)
+      description: Send an early heads-up this many days before the peak (set to 0 to disable advance reminders).
+      default: 2
+      selector:
+        number:
+          min: 0
+          max: 14
+          unit_of_measurement: days
+    advance_notice_time:
+      name: Advance reminder time
+      description: Local time to send the advance heads-up.
+      default: "09:00:00"
+      selector:
+        time:
+    peak_night_time:
+      name: Peak-night reminder time
+      description: Local evening time to send the peak-night alert and switch to dark-sky lighting.
+      default: "20:30:00"
+      selector:
+        time:
+    notify_service:
+      name: Notification action
+      description: Home Assistant notify action to call (for example, notify.mobile_app_your_phone).
+      default: notify.notify
+      selector:
+        text:
+    dark_sky_scene:
+      name: Dark-sky stargazing scene (optional)
+      description: Optional scene to activate on peak night (for example, turning off porch and garden lights).
+      default: ""
+      selector:
+        entity:
+          filter:
+            - domain: scene
+
+mode: single
+
+triggers:
+  - trigger: time
+    at: !input advance_notice_time
+    id: advance_check
+  - trigger: time
+    at: !input peak_night_time
+    id: peak_night
+
+variables:
+  shower_sensor: !input next_shower_sensor
+  advance_notice_days: !input advance_notice_days
+  scene_entity: !input dark_sky_scene
+  shower_name: "{{ states(shower_sensor) }}"
+  zhr: "{{ state_attr(shower_sensor, 'zhr') | default('unknown') }}"
+  moon_lit: "{{ state_attr(shower_sensor, 'moon_lit_percent') | default('unknown') }}"
+  shower_date: "{{ state_attr(shower_sensor, 'date') | default('upcoming') }}"
+  days_until: "{{ state_attr(shower_sensor, 'days_from_today') | int(-1) }}"
+
+conditions:
+  - condition: or
+    conditions:
+      - condition: and
+        conditions:
+          - condition: trigger
+            id: advance_check
+          - condition: template
+            value_template: >-
+              {% set target_days = advance_notice_days | int(0) %}
+              {{ target_days > 0 and days_until | int(-1) == target_days }}
+      - condition: and
+        conditions:
+          - condition: trigger
+            id: peak_night
+          - condition: template
+            value_template: "{{ days_until | int(-1) == 0 }}"
+
+actions:
+  - if:
+      - condition: trigger
+        id: peak_night
+    then:
+      - action: !input notify_service
+        data:
+          title: "Meteor shower peak tonight: {{ shower_name }}"
+          message: >-
+            {{ shower_name }} peaks tonight (ZHR {{ zhr }}, moon {{ moon_lit }}%
+            lit).{% if moon_lit | float(50) <= 35 %} Dark-sky conditions look
+            favourable with low moonlight.{% else %} Expect brighter skies from
+            moonlight tonight.{% endif %}
+          data:
+            tag: orbitly-meteor-shower
+            url: "https://getorbitly.app"
+      - if:
+          - condition: template
+            value_template: "{{ scene_entity | length > 0 }}"
+        then:
+          - action: scene.turn_on
+            target:
+              entity_id: "{{ scene_entity }}"
+    else:
+      - action: !input notify_service
+        data:
+          title: "Meteor shower in {{ advance_notice_days }} days: {{ shower_name }}"
+          message: >-
+            Heads-up from Orbitly: {{ shower_name }} peaks on {{ shower_date }}
+            (ZHR {{ zhr }}, moon {{ moon_lit }}% lit).
+          data:
+            tag: orbitly-meteor-shower-heads-up
+            url: "https://getorbitly.app"

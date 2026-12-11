@@ -1,0 +1,17 @@
+{
+  "domain": "orbitly",
+  "name": "Orbitly",
+  "categories": [
+    "weather_alerts"
+  ],
+  "codeowners": [
+    "@\u006aamieharwood"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/\u006aamieharwood/orbitly-ha-integration",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/\u006aamieharwood/orbitly-ha-integration/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,126 @@
+blueprint:
+  name: "Orbitly: Full Moon Evening Lighting Scene"
+  description: >-
+    Automatically set silvery-white evening lighting (or activate a custom
+    scene) and optionally send a reminder on full moon nights using the free,
+    ad-free Orbitly Home Assistant integration (no account required, almost live
+    space and sky figures from https://getorbitly.app). Select
+    binary_sensor.orbitly_full_moon_tonight and
+    sensor.orbitly_moon_illumination.
+  domain: automation
+  source_url: https://github.com/jamieharwood/orbitly-ha-integration/blob/main/blueprints/automation/orbitly/orbitly_full_moon_lighting.yaml  # pragma: allowlist secret
+  input:
+    full_moon_binary_sensor:
+      name: Orbitly full moon tonight binary sensor
+      description: >-
+        Binary sensor that is on when the next full moon falls today. Use
+        binary_sensor.orbitly_full_moon_tonight.
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+    moon_illumination_sensor:
+      name: Orbitly moon illumination sensor
+      description: >-
+        Sensor reporting current moon illumination percentage. Use
+        sensor.orbitly_moon_illumination. The notification reads its state.
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+    trigger_time:
+      name: Evening trigger time
+      description: Local time to activate full moon lighting.
+      default: "20:00:00"
+      selector:
+        time:
+    target_scene:
+      name: Full moon scene (optional)
+      description: Scene to activate on full moon night. If set, this is used instead of target lights below.
+      default: ""
+      selector:
+        entity:
+          filter:
+            - domain: scene
+    target_lights:
+      name: Target lights (used when no scene is selected)
+      description: Lights to set to cool silvery-white moonlight ambience.
+      default: {}
+      selector:
+        target:
+          entity:
+            - domain: light
+    brightness_pct:
+      name: Light brightness (%)
+      description: Brightness percentage when controlling lights directly.
+      default: 45
+      selector:
+        number:
+          min: 5
+          max: 100
+          unit_of_measurement: "%"
+    color_temp_kelvin:
+      name: Colour temperature (Kelvin)
+      description: Cool white colour temperature for moonlight ambience.
+      default: 5200
+      selector:
+        number:
+          min: 2700
+          max: 6500
+          step: 100
+          unit_of_measurement: K
+    send_notification:
+      name: Send phone notification
+      description: Also send a short notification when full moon lighting activates.
+      default: true
+      selector:
+        boolean:
+    notify_service:
+      name: Notification action
+      description: Home Assistant notify action to call if notifications are enabled.
+      default: notify.notify
+      selector:
+        text:
+
+mode: single
+
+triggers:
+  - trigger: time
+    at: !input trigger_time
+
+conditions:
+  - condition: state
+    entity_id: !input full_moon_binary_sensor
+    state: "on"
+
+actions:
+  - variables:
+      scene_entity: !input target_scene
+      illumination_entity: !input moon_illumination_sensor
+      notify_enabled: !input send_notification
+  - if:
+      - condition: template
+        value_template: "{{ scene_entity | length > 0 }}"
+    then:
+      - action: scene.turn_on
+        target:
+          entity_id: "{{ scene_entity }}"
+    else:
+      - action: light.turn_on
+        target: !input target_lights
+        data:
+          brightness_pct: !input brightness_pct
+          color_temp_kelvin: !input color_temp_kelvin
+  - if:
+      - condition: template
+        value_template: "{{ notify_enabled }}"
+    then:
+      - action: !input notify_service
+        data:
+          title: "Full moon tonight"
+          message: >-
+            Orbitly reports {{ states(illumination_entity) }}% moon
+            illumination tonight. Full moon evening lighting is on.
+          data:
+            tag: orbitly-full-moon
+            url: "https://getorbitly.app"
