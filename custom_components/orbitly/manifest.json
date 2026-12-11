@@ -1,12 +1,14 @@
 {
   "domain": "orbitly",
   "name": "Orbitly",
-  "codeowners": ["@\u006aamieharwood"],
+  "codeowners": [
+    "@jamieharwood"
+  ],
   "config_flow": true,
-  "documentation": "https://github.com/\u006aamieharwood/orbitly-ha-integration",
+  "documentation": "https://github.com/jamieharwood/orbitly-ha-integration",
   "integration_type": "service",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/\u006aamieharwood/orbitly-ha-integration/issues",
+  "issue_tracker": "https://github.com/jamieharwood/orbitly-ha-integration/issues",
   "requirements": [],
   "version": "1.0.0"
 }
