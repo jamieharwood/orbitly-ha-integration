@@ -24,6 +24,8 @@ def _user_facing_files() -> list[Path]:
         ROOT / "README.md",
         ROOT / "hacs.json",
         ROOT / "custom_components" / "orbitly" / "manifest.json",
+        ROOT / "dashboards" / "orbitly-sections-card.yaml",
+        ROOT / "docs" / "community-launch-copy.md",
     ]
     component = ROOT / "custom_components" / "orbitly"
     files.extend(component.rglob("*.py"))
