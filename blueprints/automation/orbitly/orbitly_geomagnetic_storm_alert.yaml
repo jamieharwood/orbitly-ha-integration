@@ -1,0 +1,90 @@
+blueprint:
+  name: "Orbitly: Geomagnetic Storm Alert & Light Cue"
+  description: >-
+    Send a notification and optionally activate an aurora lighting scene when
+    Orbitly detects geomagnetic storm conditions (Kp >= 5). Works with the
+    free, ad-free Orbitly Home Assistant integration (no account required,
+    almost live space and sky figures from https://getorbitly.app).
+    Select binary_sensor.orbitly_geomagnetic_storm_active and
+    sensor.orbitly_aurora_kp_index.
+  domain: automation
+  source_url: https://github.com/jamieharwood/orbitly-ha-integration/blob/main/blueprints/automation/orbitly/orbitly_geomagnetic_storm_alert.yaml  # pragma: allowlist secret
+  input:
+    storm_binary_sensor:
+      name: Orbitly geomagnetic storm binary sensor
+      description: >-
+        Binary sensor that turns on when geomagnetic storm conditions (Kp >= 5)
+        are active. Use binary_sensor.orbitly_geomagnetic_storm_active.
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+    kp_index_sensor:
+      name: Orbitly aurora Kp index sensor
+      description: >-
+        Sensor reporting the current geomagnetic Kp index. Use
+        sensor.orbitly_aurora_kp_index. The notification reads its state.
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+    notify_service:
+      name: Notification action
+      description: Home Assistant notify action to call (for example, notify.mobile_app_your_phone).
+      default: notify.notify
+      selector:
+        text:
+    aurora_scene:
+      name: Aurora lighting scene (optional)
+      description: Optional scene to activate during evening hours as a visual aurora cue.
+      default: ""
+      selector:
+        entity:
+          filter:
+            - domain: scene
+    scene_after:
+      name: Earliest time for light cue
+      description: Only activate the aurora lighting scene after this local time.
+      default: "18:00:00"
+      selector:
+        time:
+    scene_before:
+      name: Latest time for light cue
+      description: Stop activating the aurora lighting scene after this local time.
+      default: "23:30:00"
+      selector:
+        time:
+
+mode: single
+
+triggers:
+  - trigger: state
+    entity_id: !input storm_binary_sensor
+    to: "on"
+
+conditions: []
+
+actions:
+  - variables:
+      kp_entity: !input kp_index_sensor
+      kp_value: "{{ states(kp_entity) }}"
+      scene_entity: !input aurora_scene
+  - action: !input notify_service
+    data:
+      title: "Geomagnetic storm active (Kp {{ kp_value }})"
+      message: >-
+        Orbitly reports geomagnetic storm conditions at Kp {{ kp_value }}.
+        Worth checking the northern horizon if skies are clear.
+      data:
+        tag: orbitly-geomagnetic-storm
+        url: "https://getorbitly.app"
+  - if:
+      - condition: template
+        value_template: "{{ scene_entity | length > 0 }}"
+      - condition: time
+        after: !input scene_after
+        before: !input scene_before
+    then:
+      - action: scene.turn_on
+        target:
+          entity_id: "{{ scene_entity }}"

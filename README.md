@@ -55,8 +55,19 @@ The event entities are for your own Home Assistant automations. Orbitly notifica
 
 The integration polls `{base}/api/data` and `{base}/api/sky-events?count=40`.
 
+## Blueprints
+
+Automation blueprints are in [`blueprints/automation/orbitly/`](blueprints/automation/orbitly/README.md):
+
+| Blueprint | Entities to select |
+| --- | --- |
+| [Geomagnetic storm alert](blueprints/automation/orbitly/orbitly_geomagnetic_storm_alert.yaml) | `binary_sensor.orbitly_geomagnetic_storm_active` and `sensor.orbitly_aurora_kp_index` |
+| [Full moon lighting](blueprints/automation/orbitly/orbitly_full_moon_lighting.yaml) | `binary_sensor.orbitly_full_moon_tonight` and `sensor.orbitly_moon_illumination` |
+| [Meteor shower reminder](blueprints/automation/orbitly/orbitly_meteor_shower_reminder.yaml) | `sensor.orbitly_next_meteor_shower` (`zhr`, `moon_lit_percent`, `date`, `days_from_today`) |
+
 ## Publish v1.0.0 and submit to HACS default
 
+- [ ] On the GitHub repository, add the topic `home-assistant`. HACS rejects a repository that does not have that topic (or `homeassistant`, `hass`, or `hassio`).
 - [ ] Push this repository and wait until the HACS, hassfest, and tests workflows pass. The HACS workflow must not set any `ignore` options.
 - [ ] Create a GitHub release tagged `v1.0.0` after those runs succeed. The tag must match `version` in `custom_components/orbitly/manifest.json`.
 - [ ] Open a pull request against [hacs/default](https://github.com/hacs/default) and follow that repository's template. Do not request reviews.

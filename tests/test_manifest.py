@@ -28,6 +28,7 @@ def test_manifest_json() -> None:
     assert list(manifest) == [
         "domain",
         "name",
+        "categories",
         "codeowners",
         "config_flow",
         "documentation",
@@ -39,6 +40,7 @@ def test_manifest_json() -> None:
     ]
     assert manifest["domain"] == "orbitly"
     assert manifest["name"] == "Orbitly"
+    assert manifest["categories"] == ["weather_alerts"]
     assert manifest["codeowners"] == ["@jamieharwood"]  # pragma: allowlist secret
     assert manifest["config_flow"] is True
     assert manifest["documentation"] == (
