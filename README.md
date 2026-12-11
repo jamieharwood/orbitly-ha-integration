@@ -55,6 +55,27 @@ The event entities are for your own Home Assistant automations. Orbitly notifica
 
 The integration polls `{base}/api/data` and `{base}/api/sky-events?count=40`.
 
+## Dashboard
+
+A ready-to-paste Sections card is in [`dashboards/orbitly-sections-card.yaml`](dashboards/orbitly-sections-card.yaml). It uses built-in Home Assistant cards only. No custom frontend cards are required.
+
+On a Sections view, edit the dashboard, choose **Add card**, then **Manual**, and paste the file. Moon, aurora, satellite, and sky figures on the card are almost live from [https://getorbitly.app](https://getorbitly.app).
+
+The card uses the entities this integration creates. It does not expect separate days-until sensors, an ISS crew sensor, or meteor-peak and eclipse-today binary sensors:
+
+| What the card shows | Entity or attribute |
+| --- | --- |
+| Aurora Kp badge and gauge | `sensor.orbitly_aurora_kp_index` |
+| Next sky event badge | `sensor.orbitly_next_sky_event` |
+| Geomagnetic storm | `binary_sensor.orbitly_geomagnetic_storm_active` |
+| Full moon tonight | `binary_sensor.orbitly_full_moon_tonight` |
+| Sky event tonight | `binary_sensor.orbitly_sky_event_tonight` |
+| Days until full moon | `days_until` on `sensor.orbitly_next_full_moon` |
+| Next meteor shower and eclipse | `sensor.orbitly_next_meteor_shower` and `sensor.orbitly_next_eclipse` (`date`, `days_from_today`, `description`) |
+| ISS crew | `iss_crew` on `sensor.orbitly_people_in_space` |
+
+A meteor shower or eclipse that falls today is called out from `days_from_today` and `date` on those sensors. Shower text is the `description` attribute. Sky-event dates are calendar dates, so the card prints them as written instead of shifting them through a time zone.
+
 ## Blueprints
 
 Automation blueprints are in [`blueprints/automation/orbitly/`](blueprints/automation/orbitly/README.md):

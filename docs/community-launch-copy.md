@@ -51,7 +51,7 @@ Values are almost live. The integration polls Orbitly every 15 minutes by defaul
 
 Automation blueprints for a geomagnetic storm alert, full moon lighting, and a meteor shower reminder are in `blueprints/automation/orbitly/`. Orbitly notifications cover geomagnetic storms and full moons.
 
-Ready-to-paste dashboard cards (built-in Lovelace cards only), scenes and example automations are in the [App repository's `examples` folder](https://github.com/jamieharwood/orbitly-home-assistant/tree/main/examples). Notifications in those examples cover geomagnetic storms and full moons. <!-- pragma: allowlist secret -->
+A ready-to-paste Sections dashboard card that uses built-in Home Assistant cards only (no custom frontend cards) is in `dashboards/orbitly-sections-card.yaml` in this repository. Scenes and example automations are in the [App repository's `examples` folder](https://github.com/jamieharwood/orbitly-home-assistant/tree/main/examples). Notifications in those examples cover geomagnetic storms and full moons. <!-- pragma: allowlist secret -->
 
 Orbitly is free, with no ads and no account needed.
 
