@@ -24,3 +24,9 @@ jobs:
         run: python -m pip install -r requirements_test.txt
       - name: Run pytest
         run: python -m pytest
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run card helper tests
+        run: node --experimental-default-type=module --import ./tests/js/dom-shim.mjs --test tests/js/render.test.mjs

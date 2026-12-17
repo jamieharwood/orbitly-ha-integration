@@ -1,0 +1,86 @@
+# Orbitly Sections dashboard.
+# Uses the Orbitly Lovelace cards, the Orbitly theme, and the Orbitly banner.
+#
+# 1. Copy themes/orbitly.yaml to /config/themes/orbitly.yaml and reload themes.
+# 2. Paste this file into a dashboard's raw configuration editor, or add the
+#    cards to an existing Sections view.
+# 3. Restart Home Assistant after installing or updating Orbitly so the cards load.
+#
+# The cards find Orbitly entities from the entity registry. Badge entity ids
+# below use the default orbitly_ prefix. If yours differ (for example
+# space_orbitly_), edit the badges and leave the cards alone.
+#
+# Figures are almost live from https://getorbitly.app.
+title: Orbitly
+views:
+  - title: Orbitly
+    path: orbitly
+    theme: orbitly
+    type: sections
+    max_columns: 1
+    sections:
+      - type: grid
+        cards:
+          - type: picture
+            image: /api/brands/integration/orbitly/logo.png
+            tap_action:
+              action: url
+              url_path: https://getorbitly.app
+            grid_options:
+              columns: 12
+
+          - type: heading
+            heading: Orbitly
+            heading_style: title
+            icon: mdi:orbit
+            badges:
+              - type: entity
+                entity: sensor.orbitly_moon_phase
+                name: Moon
+                icon: mdi:moon-first-quarter
+                show_state: true
+              - type: entity
+                entity: sensor.orbitly_moon_illumination
+                name: Lit
+                icon: mdi:brightness-percent
+                show_state: true
+              - type: entity
+                entity: sensor.orbitly_aurora_kp_index
+                name: Kp
+                icon: mdi:magnet
+                show_state: true
+              - type: entity
+                entity: sensor.orbitly_next_sky_event
+                name: Next event
+                icon: mdi:star-shooting
+                show_state: true
+              - type: entity
+                entity: binary_sensor.orbitly_geomagnetic_storm_active
+                name: Storm
+                icon: mdi:aurora
+                show_state: true
+
+          - type: custom:orbitly-tonight-card
+            grid_options:
+              columns: 12
+
+          - type: custom:orbitly-moon-card
+            grid_options:
+              columns: 12
+
+          - type: custom:orbitly-space-weather-card
+            grid_options:
+              columns: 12
+
+          - type: custom:orbitly-sky-events-card
+            grid_options:
+              columns: 12
+
+          - type: custom:orbitly-near-earth-card
+            grid_options:
+              columns: 12
+
+          - type: custom:orbitly-history-card
+            hours_to_show: 168
+            grid_options:
+              columns: 12

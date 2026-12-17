@@ -30,6 +30,9 @@ def _user_facing_files() -> list[Path]:
     component = ROOT / "custom_components" / "orbitly"
     files.extend(component.rglob("*.py"))
     files.extend(component.rglob("*.json"))
+    files.extend((component / "frontend").glob("*.js"))
+    files.append(ROOT / "themes" / "orbitly.yaml")
+    files.append(ROOT / "examples" / "orbitly-dashboard.yaml")
     return files
 
 
