@@ -54,7 +54,7 @@ def test_manifest_json() -> None:
         "https://github.com/jamieharwood/orbitly-ha-integration/issues"  # pragma: allowlist secret
     )
     assert manifest["requirements"] == []
-    assert manifest["version"] == "1.1.0"
+    assert manifest["version"] == "1.1.1"
     assert manifest["version"] == VERSION
 
 

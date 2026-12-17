@@ -1018,7 +1018,12 @@ const CARD_CSS = `
   --oc-track: color-mix(in srgb, var(--oc-muted) 28%, var(--oc-bg));
   display: block;
   box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
   min-width: 0;
+  overflow: visible;
+  overflow-wrap: anywhere;
   background: var(--oc-bg);
   color: var(--oc-text);
   border: 1px solid var(--oc-border);
@@ -1029,8 +1034,8 @@ const CARD_CSS = `
   container-type: inline-size;
 }
 :host *, :host *::before, :host *::after { box-sizing: border-box; }
-.oc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; font-family: "Courier New", Courier, monospace; font-size: 15px; }
-.oc-head .title { min-width: 0; }
+.oc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; font-family: "Courier New", Courier, monospace; font-size: 15px; }
+.oc-head .title { min-width: 0; overflow-wrap: anywhere; }
 .oc-head .meta { color: var(--oc-muted); font-size: 11px; letter-spacing: 0.04em; white-space: nowrap; }
 a { color: var(--oc-cyan); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -1058,15 +1063,15 @@ a:hover { text-decoration: underline; }
 .moon-hero { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 4px 18px; align-items: center; }
 .moon-stage { grid-row: 1 / span 3; width: 168px; }
 .moon-stage svg, .kp-ring svg { width: 100%; height: auto; display: block; }
-.orbits { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto 4px; }
-.chart { width: 100%; height: auto; display: block; }
+.orbits { width: 100%; max-width: min(560px, 100%); height: auto; display: block; margin: 0 auto 4px; }
+.chart { width: 100%; max-width: 100%; height: auto; display: block; }
 .moon-illum { font-size: 42px; line-height: 1; color: var(--oc-moon); }
 .moon-illum-label { color: var(--oc-muted); font-size: 13px; }
 .moon-phase { font-size: 20px; }
 .cycle { margin-top: 14px; }
 .cycle-head, .ne-sub, .kp-scale-labels { display: flex; justify-content: space-between; gap: 8px; }
-.cycle-head { color: var(--oc-muted); font-size: 13px; }
-.cycle-head .num { color: var(--oc-text); }
+.cycle-head { color: var(--oc-muted); font-size: 13px; flex-wrap: wrap; row-gap: 2px; }
+.cycle-head .num { color: var(--oc-text); margin-left: auto; overflow-wrap: anywhere; }
 .cycle-track { margin-top: 6px; height: 8px; border-radius: 99px; background: var(--oc-track); overflow: hidden; }
 .cycle-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--oc-moon), var(--oc-cyan)); }
 .phase-strip { display: flex; justify-content: space-between; gap: 6px; margin-top: 10px; max-width: 520px; }
@@ -1100,12 +1105,12 @@ a:hover { text-decoration: underline; }
 .evi.moon { color: var(--oc-moon); }
 .evi .ic { width: 20px; height: 20px; }
 .evt { min-width: 0; flex: 1; }
-.evn { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.evn { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
 .evn .name { font-size: 15px; min-width: 0; overflow-wrap: anywhere; }
 .evd, .evs { font-size: 13px; margin-top: 2px; }
 .evs { color: var(--oc-text); }
 table { width: 100%; border-collapse: collapse; }
-th, td { padding: 7px 0; border-bottom: 1px solid var(--oc-border); text-align: left; font-weight: 500; }
+th, td { padding: 7px 0; border-bottom: 1px solid var(--oc-border); text-align: left; font-weight: 500; overflow-wrap: anywhere; }
 th { color: var(--oc-muted); font-size: 12px; }
 td.r, th.r { text-align: right; }
 .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 8px; }
@@ -1184,7 +1189,7 @@ class OrbitlyCard extends HTMLElement {
   }
 
   getGridOptions() {
-    return { columns: 12, min_columns: 6, rows: this.constructor.layoutRows };
+    return { columns: "full", rows: "auto", min_columns: 6 };
   }
 
   static getStubConfig() {
@@ -1299,7 +1304,6 @@ function defineCard(options) {
     static entitySpecs = options.specs.map((key) => SPECS[key]);
     static defaultTitle = options.title;
     static kind = options.kind;
-    static layoutRows = options.rows;
     static cardSize = options.size;
     static showHours = Boolean(options.hours);
     static model = options.model;
@@ -1307,12 +1311,12 @@ function defineCard(options) {
   return Card;
 }
 
-const OrbitlyTonightCard = defineCard({ kind: "tonight", title: "☾ Tonight", rows: 6, size: 5, specs: TONIGHT_KEYS, model: buildTonightModel });
-const OrbitlyMoonCard = defineCard({ kind: "moon", title: "🌙 Moon phase", rows: 7, size: 6, specs: MOON_KEYS, model: buildMoonModel });
-const OrbitlySpaceWeatherCard = defineCard({ kind: "space", title: "🌌 Aurora & space weather", rows: 6, size: 5, specs: SPACE_KEYS, model: buildSpaceWeatherModel });
-const OrbitlySkyEventsCard = defineCard({ kind: "sky", title: "🌠 Meteor showers & eclipses", rows: 7, size: 6, specs: SKY_KEYS, model: buildSkyModel });
-const OrbitlyNearEarthCard = defineCard({ kind: "near", title: "🛰 Near Earth", rows: 9, size: 8, specs: NEAR_KEYS, model: buildNearEarthModel });
-const OrbitlyHistoryCard = defineCard({ kind: "history", title: "📈 History", rows: 12, size: 10, specs: HISTORY_KEYS, hours: true, model: buildHistoryModel });
+const OrbitlyTonightCard = defineCard({ kind: "tonight", title: "☾ Tonight", size: 7, specs: TONIGHT_KEYS, model: buildTonightModel });
+const OrbitlyMoonCard = defineCard({ kind: "moon", title: "🌙 Moon phase", size: 9, specs: MOON_KEYS, model: buildMoonModel });
+const OrbitlySpaceWeatherCard = defineCard({ kind: "space", title: "🌌 Aurora & space weather", size: 8, specs: SPACE_KEYS, model: buildSpaceWeatherModel });
+const OrbitlySkyEventsCard = defineCard({ kind: "sky", title: "🌠 Meteor showers & eclipses", size: 8, specs: SKY_KEYS, model: buildSkyModel });
+const OrbitlyNearEarthCard = defineCard({ kind: "near", title: "🛰 Near Earth", size: 15, specs: NEAR_KEYS, model: buildNearEarthModel });
+const OrbitlyHistoryCard = defineCard({ kind: "history", title: "📈 History", size: 18, specs: HISTORY_KEYS, hours: true, model: buildHistoryModel });
 
 class OrbitlyCardEditor extends HTMLElement {
   constructor() {

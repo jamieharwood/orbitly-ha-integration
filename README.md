@@ -112,7 +112,7 @@ The cards use the Orbitly dark palette when those colours are not set. Home Assi
 
 ### Example dashboard
 
-[`examples/orbitly-dashboard.yaml`](examples/orbitly-dashboard.yaml) is a Sections view that uses these cards, the Orbitly theme, and the Orbitly banner. Badge entity ids in that file use the default `orbitly_` prefix. The cards themselves do not need those ids. If your entities use another prefix, edit the badges and leave the cards as they are.
+[`examples/orbitly-dashboard.yaml`](examples/orbitly-dashboard.yaml) is a Sections view that uses these cards, the Orbitly theme, and the Orbitly banner. It sets `max_columns: 3` and gives each card its own section, so on a wide screen the cards sit next to each other. History spans two columns. On a narrow screen the sections stack. Badge entity ids in that file use the default `orbitly_` prefix. The cards themselves do not need those ids. If your entities use another prefix, edit the badges and leave the cards as they are.
 
 The built-in sections card remains at [`dashboards/orbitly-sections-card.yaml`](dashboards/orbitly-sections-card.yaml).
 

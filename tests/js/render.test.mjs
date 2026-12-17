@@ -374,8 +374,13 @@ test("config, editor fields, and a rendered card", async () => {
     element.setConfig(stub);
     element.hass = hass;
     assert.match(element.shadowRoot.innerHTML, /oc-head/);
-    assert.equal(element.getGridOptions().columns, 12);
-    assert.equal(typeof element.getCardSize(), "number");
+    const grid = element.getGridOptions();
+    assert.equal(grid.rows, "auto");
+    assert.equal(grid.columns, "full");
+    assert.equal(grid.min_rows, undefined);
+    assert.equal(grid.max_rows, undefined);
+    assert.equal(typeof grid.min_columns, "number");
+    assert.ok(element.getCardSize() >= 6);
   }
 
   const tonight = new (customElements.get("orbitly-tonight-card"))();
