@@ -61,7 +61,7 @@ A ready-to-paste Sections card is in [`dashboards/orbitly-sections-card.yaml`](d
 
 On a Sections view, edit the dashboard, choose **Add card**, then **Manual**, and paste the file. Moon, aurora, satellite, and sky figures on the card are almost live from [https://getorbitly.app](https://getorbitly.app).
 
-The card uses the entities this integration creates. It does not expect separate days-until sensors, an ISS crew sensor, or meteor-peak and eclipse-today binary sensors:
+The card uses the entities this integration creates. It does not expect separate days-until sensors, an ISS crew sensor, or meteor-peak and eclipse-today binary sensors. Orbitly also ships its own cards, described under Lovelace cards. The sections file above stays on built-in cards:
 
 | What the card shows | Entity or attribute |
 | --- | --- |
@@ -75,6 +75,46 @@ The card uses the entities this integration creates. It does not expect separate
 | ISS crew | `iss_crew` on `sensor.orbitly_people_in_space` |
 
 A meteor shower or eclipse that falls today is called out from `days_from_today` and `date` on those sensors. Shower text is the `description` attribute. Sky-event dates are calendar dates, so the card prints them as written instead of shifting them through a time zone.
+
+## Lovelace cards
+
+Orbitly ships six cards inside the integration. After you update and restart Home Assistant, they appear in the card picker. There is no Lovelace resource to add. Home Assistant loads `orbitly-cards.js` from the integration, and the script URL includes the integration version so the browser picks up a new bundle after an update.
+
+| Card | What it shows |
+| --- | --- |
+| `custom:orbitly-tonight-card` | Tonight's flags, the next sky event, and the moon |
+| `custom:orbitly-moon-card` | Moon phase, illumination, lunar cycle, next full moon, and next new moon |
+| `custom:orbitly-space-weather-card` | Aurora Kp index and the geomagnetic storm flag |
+| `custom:orbitly-sky-events-card` | Next sky event, meteor shower, eclipse, and the latest sky-event alert |
+| `custom:orbitly-near-earth-card` | People in space, station altitudes, and satellite counts |
+| `custom:orbitly-history-card` | Charts for illumination, Kp, and altitudes, from Home Assistant history |
+
+Each card looks up Orbitly entities in the entity registry (platform `orbitly`, by translation key), so the entity id prefix can be `orbitly_` or anything else, including an MQTT `orbitly_` set. Set `entities` on the card when you want to pin an entity id. A missing entity is shown as unavailable.
+
+Card options are `title`, `show_header`, and `entities`. The history card also takes `hours_to_show` (default 168, which is 7 days).
+
+```yaml
+type: custom:orbitly-moon-card
+show_header: true
+entities:
+  moon_phase: sensor.orbitly_moon_phase
+```
+
+Leave `entities` out and the card finds them. Headings and numbers use Courier New. Labels use the system sans-serif, so long names wrap instead of being cut off.
+
+Figures on the cards are almost live from [https://getorbitly.app](https://getorbitly.app).
+
+### Theme
+
+Home Assistant reads themes only from the config folder. Copy [`themes/orbitly.yaml`](themes/orbitly.yaml) to `/config/themes/orbitly.yaml`, then reload themes under **Developer tools → YAML**. Choose **orbitly** for your user, or set `theme: orbitly` on the dashboard view.
+
+The cards use the Orbitly dark palette when those colours are not set. Home Assistant theme variables (`--ha-card-background`, `--primary-text-color`, and the `orbitly-*` keys in the theme file) override that palette, including in light mode.
+
+### Example dashboard
+
+[`examples/orbitly-dashboard.yaml`](examples/orbitly-dashboard.yaml) is a Sections view that uses these cards, the Orbitly theme, and the Orbitly banner. Badge entity ids in that file use the default `orbitly_` prefix. The cards themselves do not need those ids. If your entities use another prefix, edit the badges and leave the cards as they are.
+
+The built-in sections card remains at [`dashboards/orbitly-sections-card.yaml`](dashboards/orbitly-sections-card.yaml).
 
 ## Blueprints
 

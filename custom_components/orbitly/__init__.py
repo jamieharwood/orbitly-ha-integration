@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
@@ -9,6 +11,7 @@ from homeassistant.core import HomeAssistant
 from .api import entry_title
 from .const import CONF_BASE_URL, DOMAIN
 from .coordinator import OrbitlyDataUpdateCoordinator
+from .frontend import async_register_cards
 
 PLATFORMS: list[Platform] = [
     Platform.SENSOR,
@@ -17,8 +20,15 @@ PLATFORMS: list[Platform] = [
 ]
 
 
+async def async_setup(hass: HomeAssistant, _config: dict[str, Any]) -> bool:
+    """Register Lovelace cards once. Entity platforms are unchanged."""
+    await async_register_cards(hass)
+    return True
+
+
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Orbitly from a config entry."""
+    await async_register_cards(hass)
     coordinator = OrbitlyDataUpdateCoordinator(hass, entry)
     await coordinator.async_config_entry_first_refresh()
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator

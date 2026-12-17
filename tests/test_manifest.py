@@ -31,6 +31,7 @@ def test_manifest_json() -> None:
         "categories",
         "codeowners",
         "config_flow",
+        "dependencies",
         "documentation",
         "integration_type",
         "iot_class",
@@ -43,6 +44,7 @@ def test_manifest_json() -> None:
     assert manifest["categories"] == ["weather_alerts"]
     assert manifest["codeowners"] == ["@jamieharwood"]  # pragma: allowlist secret
     assert manifest["config_flow"] is True
+    assert manifest["dependencies"] == ["frontend", "http"]
     assert manifest["documentation"] == (
         "https://github.com/jamieharwood/orbitly-ha-integration"  # pragma: allowlist secret
     )
@@ -52,7 +54,7 @@ def test_manifest_json() -> None:
         "https://github.com/jamieharwood/orbitly-ha-integration/issues"  # pragma: allowlist secret
     )
     assert manifest["requirements"] == []
-    assert manifest["version"] == "1.0.0"
+    assert manifest["version"] == "1.1.0"
     assert manifest["version"] == VERSION
 
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 DOMAIN = "orbitly"
 NAME = "Orbitly"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 DEFAULT_BASE_URL = "https://getorbitly.app"
 DEFAULT_SCAN_INTERVAL = 15
