@@ -63,6 +63,10 @@ def test_readme_describes_orbitly() -> None:
         "orbitly notifications cover geomagnetic storms and full moons."
         in readme.lower()
     )
-    assert "v1.0.0" in readme
-    assert "hacs/default" in readme
     assert "15 minutes" in readme
+    install = readme.split("## Install", 1)[1].split("## Entities", 1)[0]
+    assert install.lower().index("search for **orbitly**") < install.lower().index(
+        "custom repositories"
+    )
+    assert "hacs default repository list" in install.lower()
+    assert "publish v1.0.0" not in readme.lower()
